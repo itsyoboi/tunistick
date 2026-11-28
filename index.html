@@ -71,13 +71,19 @@
             z-index: 1;
         }
 
-        *:focus { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
+        /* FIXED FOCUS RING (No more ugly blue box) */
+        *:focus { 
+            outline: none; 
+            box-shadow: 0 0 0 4px rgba(227, 27, 35, 0.4); /* Soft red glow instead of blue box */
+            border-radius: 4px;
+            transition: box-shadow 0.2s ease;
+        }
 
         .skip-link {
             position: absolute; top: -40px; left: 0; background: var(--primary-red);
             color: white; padding: 8px; z-index: 1000; text-decoration: none;
         }
-        .skip-link:focus { top: 0; }
+        .skip-link:focus { top: 0; box-shadow: none; }
 
         header {
             padding: 20px 5%; display: flex; justify-content: space-between;
@@ -86,7 +92,7 @@
             position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--primary-black);
         }
 
-        .logo { height: 70px; width: auto; object-fit: contain; }
+        .logo { height: 70px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
 
         .nav-container { display: flex; align-items: center; gap: 30px; }
 
@@ -124,7 +130,6 @@
 
         .hero-text { flex: 1; max-width: 600px; }
 
-        /* FIXED HERO HEADING */
         .hero-text h1 {
             font-size: clamp(3rem, 6vw, 5.5rem); 
             font-weight: 900;
@@ -132,23 +137,17 @@
             margin-bottom: 20px; 
             text-transform: uppercase;
             color: var(--primary-black);
-            /* Thick white outline to separate from background */
             text-shadow: 
-                -2px -2px 0 #fff,  
-                 2px -2px 0 #fff,
-                -2px  2px 0 #fff,
-                 2px  2px 0 #fff,
+                -2px -2px 0 #fff,  2px -2px 0 #fff,
+                -2px  2px 0 #fff,  2px  2px 0 #fff,
                  0px  4px 10px rgba(0,0,0,0.15);
         }
 
         .hero-text h1 span { 
             color: var(--primary-red); 
-            /* Keep the white outline on the red text too */
             text-shadow: 
-                -2px -2px 0 #fff,  
-                 2px -2px 0 #fff,
-                -2px  2px 0 #fff,
-                 2px  2px 0 #fff,
+                -2px -2px 0 #fff,  2px -2px 0 #fff,
+                -2px  2px 0 #fff,  2px  2px 0 #fff,
                  0px  4px 10px rgba(0,0,0,0.15);
         }
 
@@ -190,23 +189,23 @@
         .cta-button-secondary svg { width: 22px; height: 22px; fill: var(--primary-black); transition: fill 0.3s; }
         .cta-button-secondary:hover svg { fill: white; }
 
-        .hero-logo-container { flex: 1; display: flex; justify-content: flex-end; position: relative; }
-
-        .hero-logo-container::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 110%; height: 110%;
-            background: radial-gradient(circle, rgba(227, 27, 35, 0.15) 0%, transparent 70%);
-            z-index: -1;
-            border-radius: 50%;
+        /* FIXED LOGO BLENDING */
+        .hero-logo-container { 
+            flex: 1; 
+            display: flex; 
+            justify-content: flex-end; 
+            position: relative; 
         }
 
         .hero-logo-container img { 
-            width: 100%; max-width: 500px; height: auto; 
+            width: 100%; 
+            max-width: 550px; 
+            height: auto; 
             animation: float 6s ease-in-out infinite;
-            filter: drop-shadow(0px 25px 35px rgba(0,0,0,0.2));
+            /* Mix-blend-mode removes the white/cream box around the image */
+            mix-blend-mode: multiply;
+            /* Softer, more realistic sticker shadow */
+            filter: drop-shadow(0px 15px 25px rgba(0,0,0,0.15));
         }
 
         @keyframes float {
@@ -251,7 +250,7 @@
             border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s;
             background-color: var(--bg-cream);
         }
-        .form-group input:focus { border-color: var(--focus-ring); outline: none; background-color: white; }
+        .form-group input:focus { border-color: var(--focus-ring); outline: none; background-color: white; box-shadow: none; }
 
         .submit-btn {
             width: 100%; background-color: var(--primary-black); color: white;
@@ -344,7 +343,7 @@
         <section class="hero" id="home">
             <div class="hero-text">
                 <h1>Stick It.<br><span>Show It.</span><br>Tunisia.</h1>
-                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia.</p>
+                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia. Built by two friends with a passion for design.</p>
                 
                 <div class="hero-buttons">
                     <a href="#contact" class="cta-button">Get Notified on Launch</a>
