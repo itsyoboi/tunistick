@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- LANGUAGE TAG: Change "en" to "ar" or "fr" when you translate -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +6,7 @@
     <title>TuniStick | Premium Stickers from Tunisia</title>
     
     <style>
-        /* CSS Variables based on your logo colors */
+        /* CSS Variables */
         :root {
             --primary-red: #E31B23;
             --primary-black: #111111;
@@ -37,7 +36,6 @@
             outline-offset: 4px;
         }
 
-        /* Skip to content link */
         .skip-link {
             position: absolute;
             top: -40px;
@@ -52,7 +50,7 @@
             top: 0;
         }
 
-        /* Navbar */
+        /* Header / Navbar */
         header {
             padding: 20px 5%;
             display: flex;
@@ -71,6 +69,12 @@
             object-fit: contain;
         }
 
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
         nav ul {
             list-style: none;
             display: flex;
@@ -87,6 +91,37 @@
 
         nav a:hover {
             color: var(--primary-red);
+        }
+
+        /* Instagram Icon Button in Header */
+        .insta-btn-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: white;
+            border: 2px solid var(--primary-black);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 2px 2px 0 var(--primary-black);
+        }
+
+        .insta-btn-header:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--primary-red);
+            background-color: var(--bg-cream);
+        }
+
+        .insta-btn-header svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--primary-black);
+            transition: fill 0.3s;
+        }
+
+        .insta-btn-header:hover svg {
+            fill: var(--primary-red);
         }
 
         /* Hero Section */
@@ -122,8 +157,16 @@
             margin-bottom: 40px;
         }
 
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
         .cta-button {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             background-color: var(--primary-red);
             color: white;
             padding: 15px 40px;
@@ -140,6 +183,37 @@
         .cta-button:hover {
             transform: translate(-2px, -2px);
             box-shadow: 6px 6px 0 var(--primary-black);
+        }
+
+        /* Secondary Button (Instagram) */
+        .cta-button-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: white;
+            color: var(--primary-black);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid var(--primary-black);
+            box-shadow: 4px 4px 0 var(--primary-black);
+            cursor: pointer;
+        }
+
+        .cta-button-secondary:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--primary-black);
+            background-color: #f0f0f0;
+        }
+
+        .cta-button-secondary svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--primary-black);
         }
 
         .hero-logo-container {
@@ -258,9 +332,8 @@
             background-color: var(--primary-red);
         }
 
-        /* Success Message Style */
         .success-message {
-            display: none; /* Hidden by default */
+            display: none;
             background-color: #d4edda;
             color: #155724;
             padding: 20px;
@@ -277,10 +350,42 @@
             color: white;
             text-align: center;
             padding: 40px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
         }
 
         footer p {
             opacity: 0.7;
+        }
+
+        /* Instagram Icon in Footer */
+        .insta-btn-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .insta-btn-footer:hover {
+            transform: scale(1.1);
+            background-color: var(--primary-red);
+        }
+
+        .insta-btn-footer svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-black);
+            transition: fill 0.3s;
+        }
+
+        .insta-btn-footer:hover svg {
+            fill: white;
         }
 
         /* Mobile & Tablet Responsive Design */
@@ -291,16 +396,30 @@
                 padding: 15px 5%;
             }
             
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
             nav ul {
                 gap: 15px;
                 flex-wrap: wrap;
                 justify-content: center;
             }
 
+            /* Hide header Insta icon on mobile to keep it clean (footer and hero have it) */
+            .insta-btn-header {
+                display: none;
+            }
+
             .hero {
                 flex-direction: column;
                 text-align: center;
                 padding-top: 40px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
             }
 
             .hero-logo-container {
@@ -320,13 +439,23 @@
 
     <header>
         <img src="logo.png" alt="TuniStick Logo with red chechia hat" class="logo">
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#products">Shop</a></li>
-                <li><a href="#contact">Join Waitlist</a></li>
-            </ul>
-        </nav>
+        
+        <div class="nav-container">
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Shop</a></li>
+                    <li><a href="#contact">Join Waitlist</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Header Instagram Link -->
+            <a href="https://www.instagram.com/tunistick" target="_blank" rel="noopener noreferrer" class="insta-btn-header" aria-label="Follow TuniStick on Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+            </a>
+        </div>
     </header>
 
     <main id="main-content">
@@ -334,8 +463,19 @@
         <section class="hero" id="home">
             <div class="hero-text">
                 <h1>Stick It.<br><span>Show It.</span><br>Tunisia.</h1>
-                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia.</p>
-                <a href="#contact" class="cta-button">Get Notified on Launch</a>
+                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia. Built by two friends with a passion for design.</p>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="cta-button">Get Notified on Launch</a>
+                    
+                    <!-- Hero Instagram Button -->
+                    <a href="https://www.instagram.com/tunistick" target="_blank" rel="noopener noreferrer" class="cta-button-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                        Follow on Instagram
+                    </a>
+                </div>
             </div>
             <div class="hero-logo-container">
                 <img src="logo.png" alt="Large TuniStick logo featuring bold typography and a red chechia" aria-hidden="true">
@@ -357,7 +497,6 @@
             <div class="contact-form-container">
                 <h2 class="section-title" id="contact-title" style="text-align: center; margin-bottom: 30px;">Be the First to Know</h2>
                 
-                <!-- FORMSPREE INTEGRATION -->
                 <form id="waitlist-form" action="https://formspree.io/f/mbgoeyvn" method="POST">
                     <div class="form-group">
                         <label for="name-input">Your Name</label>
@@ -372,7 +511,6 @@
                     <button type="submit" class="submit-btn" id="submit-button">Join the Waitlist</button>
                 </form>
 
-                <!-- Success Message -->
                 <div id="success-message" class="success-message" role="alert" aria-live="polite">
                     🎉 Thanks for joining! We'll email you as soon as we launch.
                 </div>
@@ -382,21 +520,24 @@
     </main>
 
     <footer>
+        <!-- Footer Instagram Link -->
+        <a href="https://www.instagram.com/tunistick" target="_blank" rel="noopener noreferrer" class="insta-btn-footer" aria-label="Follow TuniStick on Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+        </a>
         <p>&copy; 2024 TuniStick. Made with love in Tunisia.</p>
     </footer>
 
-    <!-- JavaScript to handle the form submission without leaving the page -->
     <script>
         const form = document.getElementById('waitlist-form');
         const successMessage = document.getElementById('success-message');
 
         form.addEventListener('submit', async function(e) {
-            e.preventDefault(); // Stop the page from reloading
-
+            e.preventDefault();
             const formData = new FormData(form);
             const submitBtn = document.getElementById('submit-button');
             
-            // Change button text to show loading state
             submitBtn.textContent = 'Sending...';
             submitBtn.disabled = true;
 
@@ -404,23 +545,19 @@
                 const response = await fetch(form.action, {
                     method: form.method,
                     body: formData,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    headers: { 'Accept': 'application/json' }
                 });
 
                 if (response.ok) {
-                    // Hide the form and show the success message
                     form.style.display = 'none';
                     successMessage.style.display = 'block';
                 } else {
-                    // If there's an error on Formspree's side
-                    alert('Oops! There was a problem submitting your form. Please try again.');
+                    alert('Oops! There was a problem. Please try again.');
                     submitBtn.textContent = 'Join the Waitlist';
                     submitBtn.disabled = false;
                 }
             } catch (error) {
-                alert('Network error. Please check your internet connection and try again.');
+                alert('Network error. Please try again.');
                 submitBtn.textContent = 'Join the Waitlist';
                 submitBtn.disabled = false;
             }
