@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<!-- LANGUAGE TAG: Change "en" to "ar" or "fr" when you translate -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuniStick | Premium Stickers from Tunisia</title>
+    
+    <style>
+        /* CSS Variables based on your logo colors */
+        :root {
+            --primary-red: #E31B23;
+            --primary-black: #111111;
+            --bg-cream: #F9F6F0;
+            --text-dark: #222222;
+            --text-light: #555555;
+            --focus-ring: #005FCC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* KEYBOARD NAVIGATION */
+        *:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 4px;
+        }
+
+        /* Skip to content link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-red);
+            color: white;
+            padding: 8px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Navbar */
+        header {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-cream);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--primary-black);
+        }
+
+        .logo {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 5%;
+            min-height: 80vh;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary-red);
+        }
+
+        .hero-text p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid var(--primary-black);
+            box-shadow: 4px 4px 0 var(--primary-black);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--primary-black);
+        }
+
+        .hero-logo-container {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-logo-container img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 80px 5%;
+            background-color: white;
+            text-align: center;
+            border-top: 5px solid var(--primary-black);
+            border-bottom: 5px solid var(--primary-black);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .placeholder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .placeholder-card {
+            background: var(--bg-cream);
+            height: 350px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px dashed #ccc;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            padding: 100px 5%;
+            display: flex;
+            justify-content: center;
+            background-color: var(--bg-cream);
+        }
+
+        .contact-form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+            border: 3px solid var(--primary-black);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--focus-ring);
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-black);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-red);
+        }
+
+        /* Success Message Style */
+        .success-message {
+            display: none; /* Hidden by default */
+            background-color: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #c3e6cb;
+            text-align: center;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-black);
+            color: white;
+            text-align: center;
+            padding: 40px 5%;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Mobile & Tablet Responsive Design */
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 40px;
+            }
+
+            .hero-logo-container {
+                margin-top: 40px;
+                justify-content: center;
+            }
+
+            .contact-form-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header>
+        <img src="logo.png" alt="TuniStick Logo with red chechia hat" class="logo">
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#contact">Join Waitlist</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        
+        <section class="hero" id="home">
+            <div class="hero-text">
+                <h1>Stick It.<br><span>Show It.</span><br>Tunisia.</h1>
+                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia. Built by two friends with a passion for design.</p>
+                <a href="#contact" class="cta-button">Get Notified on Launch</a>
+            </div>
+            <div class="hero-logo-container">
+                <img src="logo.png" alt="Large TuniStick logo featuring bold typography and a red chechia" aria-hidden="true">
+            </div>
+        </section>
+
+        <section class="products-section" id="products" aria-labelledby="products-title">
+            <h2 class="section-title" id="products-title">The Collection is Coming Soon</h2>
+            <p style="color: var(--text-light);">We are working hard to finalize our first drop. Here is a sneak peek of what's to come.</p>
+            
+            <div class="placeholder-grid">
+                <div class="placeholder-card" role="img" aria-label="Placeholder for Sticker Pack 01">Sticker Pack 01</div>
+                <div class="placeholder-card" role="img" aria-label="Placeholder for Sticker Pack 02">Sticker Pack 02</div>
+                <div class="placeholder-card" role="img" aria-label="Placeholder for Sticker Pack 03">Sticker Pack 03</div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+            <div class="contact-form-container">
+                <h2 class="section-title" id="contact-title" style="text-align: center; margin-bottom: 30px;">Be the First to Know</h2>
+                
+                <!-- FORMSPREE INTEGRATION -->
+                <form id="waitlist-form" action="https://formspree.io/f/mbgoeyvn" method="POST">
+                    <div class="form-group">
+                        <label for="name-input">Your Name</label>
+                        <input type="text" id="name-input" name="name" required placeholder="e.g. Ahmed">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email-input">Email Address</label>
+                        <input type="email" id="email-input" name="email" required placeholder="e.g. ahmed@email.com">
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-button">Join the Waitlist</button>
+                </form>
+
+                <!-- Success Message -->
+                <div id="success-message" class="success-message" role="alert" aria-live="polite">
+                    🎉 Thanks for joining! We'll email you as soon as we launch.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 TuniStick. Made with love in Tunisia.</p>
+    </footer>
+
+    <!-- JavaScript to handle the form submission without leaving the page -->
+    <script>
+        const form = document.getElementById('waitlist-form');
+        const successMessage = document.getElementById('success-message');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault(); // Stop the page from reloading
+
+            const formData = new FormData(form);
+            const submitBtn = document.getElementById('submit-button');
+            
+            // Change button text to show loading state
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Hide the form and show the success message
+                    form.style.display = 'none';
+                    successMessage.style.display = 'block';
+                } else {
+                    // If there's an error on Formspree's side
+                    alert('Oops! There was a problem submitting your form. Please try again.');
+                    submitBtn.textContent = 'Join the Waitlist';
+                    submitBtn.disabled = false;
+                }
+            } catch (error) {
+                alert('Network error. Please check your internet connection and try again.');
+                submitBtn.textContent = 'Join the Waitlist';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
