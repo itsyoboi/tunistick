@@ -268,15 +268,13 @@
                 </div>
             </div>
             
-            <!-- VIDEO WITH CONTROLS AND PRELOAD -->
+            <!-- VIDEO WITH JAVASCRIPT FALLBACK -->
             <div class="hero-logo-container">
                 <video 
-                    autoplay 
+                    id="heroVideo"
                     loop 
                     muted 
                     playsinline 
-                    controls
-                    preload="auto"
                     class="hero-video"
                     aria-label="TuniStick animated logo">
                     <source src="logo-animation.webm" type="video/webm">
@@ -333,6 +331,7 @@
     </footer>
 
     <script>
+        // Waitlist Form Logic
         const form = document.getElementById('waitlist-form');
         const successMessage = document.getElementById('success-message');
 
@@ -365,6 +364,23 @@
                 submitBtn.disabled = false;
             }
         });
+
+        // Video Force-Play Logic
+        const video = document.getElementById('heroVideo');
+        
+        // Try to play the video
+        const playPromise = video.play();
+
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                // Autoplay started successfully
+                console.log("Video is playing.");
+            }).catch(error => {
+                // Autoplay was prevented. Show controls so the user can click play.
+                console.log("Autoplay blocked, showing controls.", error);
+                video.setAttribute('controls', 'true');
+            });
+        }
     </script>
 
 </body>
