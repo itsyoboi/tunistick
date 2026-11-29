@@ -73,13 +73,18 @@
         .insta-btn-header svg { width: 20px; height: 20px; fill: var(--text-dark); transition: fill 0.3s; }
         .insta-btn-header:hover svg { fill: white; }
 
+        /* --- SIMPLIFIED HERO LAYOUT --- */
         .hero {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 80px 5%; min-height: 80vh; gap: 40px;
-            position: relative;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; /* Center everything */
+            padding: 80px 5%; 
+            min-height: 80vh; 
+            gap: 40px;
+            flex-wrap: wrap; /* Allows wrapping on smaller screens */
         }
 
-        .hero-text { flex: 1; max-width: 600px; }
+        .hero-text { flex: 1; min-width: 300px; max-width: 600px; }
 
         .hero-text h1 {
             font-size: clamp(3rem, 6vw, 5.5rem); 
@@ -133,11 +138,13 @@
         .cta-button-secondary svg { width: 22px; height: 22px; fill: var(--text-dark); transition: fill 0.3s; }
         .cta-button-secondary:hover svg { fill: white; }
 
-        /* --- VIDEO STYLING --- */
-        .hero-logo-container { 
-            flex: 1; 
-            display: block; 
-            text-align: right; 
+        /* --- THE SIMPLEST POSSIBLE VIDEO CSS --- */
+        .hero-video-container {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center; /* Center the video inside the container */
+            align-items: center;
         }
 
         .hero-video {
@@ -145,8 +152,8 @@
             max-width: 550px; 
             height: auto; 
             display: block; 
-            margin-left: auto; 
-            background-color: #000; 
+            background-color: #000; /* Shows black if video fails */
+            border: 2px solid var(--primary-red); /* Red border to see exactly where it is */
         }
 
         .products-section {
@@ -219,8 +226,6 @@
             .insta-btn-header { display: none; }
             .hero { flex-direction: column; text-align: center; padding-top: 40px; }
             .hero-buttons { justify-content: center; }
-            .hero-logo-container { margin-top: 40px; text-align: center; }
-            .hero-video { margin: 0 auto; }
             .contact-form-container { padding: 25px; }
         }
     </style>
@@ -268,13 +273,15 @@
                 </div>
             </div>
             
-            <!-- VIDEO WITH JAVASCRIPT FALLBACK -->
-            <div class="hero-logo-container">
+            <!-- SIMPLIFIED VIDEO CONTAINER -->
+            <div class="hero-video-container">
                 <video 
-                    id="heroVideo"
+                    autoplay 
                     loop 
                     muted 
                     playsinline 
+                    controls
+                    preload="auto"
                     class="hero-video"
                     aria-label="TuniStick animated logo">
                     <source src="logo-animation.webm" type="video/webm">
@@ -331,7 +338,6 @@
     </footer>
 
     <script>
-        // Waitlist Form Logic
         const form = document.getElementById('waitlist-form');
         const successMessage = document.getElementById('success-message');
 
@@ -364,23 +370,6 @@
                 submitBtn.disabled = false;
             }
         });
-
-        // Video Force-Play Logic
-        const video = document.getElementById('heroVideo');
-        
-        // Try to play the video
-        const playPromise = video.play();
-
-        if (playPromise !== undefined) {
-            playPromise.then(() => {
-                // Autoplay started successfully
-                console.log("Video is playing.");
-            }).catch(error => {
-                // Autoplay was prevented. Show controls so the user can click play.
-                console.log("Autoplay blocked, showing controls.", error);
-                video.setAttribute('controls', 'true');
-            });
-        }
     </script>
 
 </body>
