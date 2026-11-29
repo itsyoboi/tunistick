@@ -19,12 +19,10 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-dark); /* SOLID DARK BACKGROUND ONLY */
+            background-color: var(--bg-dark);
             color: var(--text-dark);
             line-height: 1.6;
         }
-
-        /* NO BACKGROUND ANIMATIONS, NO OVERLAYS */
 
         *:focus { 
             outline: none; 
@@ -135,11 +133,11 @@
         .cta-button-secondary svg { width: 22px; height: 22px; fill: var(--text-dark); transition: fill 0.3s; }
         .cta-button-secondary:hover svg { fill: white; }
 
-        /* --- BRUTE FORCE VIDEO STYLING --- */
+        /* --- VIDEO STYLING --- */
         .hero-logo-container { 
             flex: 1; 
-            display: block; /* Changed from flex to block to avoid layout bugs */
-            text-align: right; /* Aligns video to the right */
+            display: block; 
+            text-align: right; 
         }
 
         .hero-video {
@@ -147,8 +145,8 @@
             max-width: 550px; 
             height: auto; 
             display: block; 
-            margin-left: auto; /* Pushes video to the right */
-            background-color: #000; /* Black background just in case */
+            margin-left: auto; 
+            background-color: #000; 
         }
 
         .products-section {
@@ -270,13 +268,15 @@
                 </div>
             </div>
             
-            <!-- VIDEO -->
+            <!-- VIDEO WITH CONTROLS AND PRELOAD -->
             <div class="hero-logo-container">
                 <video 
                     autoplay 
                     loop 
                     muted 
                     playsinline 
+                    controls
+                    preload="auto"
                     class="hero-video"
                     aria-label="TuniStick animated logo">
                     <source src="logo-animation.webm" type="video/webm">
