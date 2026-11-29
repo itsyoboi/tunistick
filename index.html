@@ -197,17 +197,26 @@
             position: relative; 
         }
 
-        .hero-logo-container img { 
-            width: 100%; 
-            max-width: 550px; 
-            height: auto; 
-            animation: float 6s ease-in-out infinite;
-            /* Mix-blend-mode removes the white/cream box around the image */
-            mix-blend-mode: multiply;
-            /* Softer, more realistic sticker shadow */
-            filter: drop-shadow(0px 15px 25px rgba(0,0,0,0.15));
+         .hero-logo-container {
+            flex: 1; 
+            display: flex; 
+            justify-content: flex-end; 
+            position: relative; 
+            /* These keep the video centered and contained */
+            align-items: center;
         }
 
+        .hero-video {
+            width: 100%;
+            max-width: 550px;
+            height: auto;
+            /* This applies the same floating animation to the video */
+            animation: float 6s ease-in-out infinite;
+            /* Drop shadow to make it pop */
+            filter: drop-shadow(0px 15px 25px rgba(0,0,0,0.15));
+            /* If your video has a white background, use this to blend it: */
+            /* mix-blend-mode: screen; */
+        }
         @keyframes float {
             0% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-15px) rotate(2deg); }
@@ -343,7 +352,7 @@
         <section class="hero" id="home">
             <div class="hero-text">
                 <h1>Stick It.<br><span>Show It.</span><br>Tunisia.</h1>
-                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia. Built by two friends with a passion for design.</p>
+                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia.</p>
                 
                 <div class="hero-buttons">
                     <a href="#contact" class="cta-button">Get Notified on Launch</a>
@@ -357,7 +366,20 @@
                 </div>
             </div>
             <div class="hero-logo-container">
-                <img src="logo.png" alt="Large TuniStick logo featuring bold typography and a red chechia" aria-hidden="true">
+                  <!-- Replace "logo-animation.mp4" with the actual name of your video file -->
+                <!-- If you also have a WebM version, add it as the first source -->
+                <video 
+                    autoplay 
+                    loop 
+                    muted 
+                    playsinline 
+                    class="hero-video"
+                    aria-label="TuniStick animated logo">
+                    <source src="logo-animation.mp4" type="video/mp4">
+                    <!-- If you have a WebM version for transparency, put it here: -->
+                    <!-- <source src="logo-animation.webm" type="video/webm"> -->
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </section>
 
