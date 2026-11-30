@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,6 +14,34 @@
             --text-light: #555555;
             --focus-ring: #005FCC;
             --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --bg-wrapper-color: #f4f0e6;
+            --sticker-bg: white;
+            --header-bg: rgba(249, 246, 240, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --form-container-bg: rgba(255, 255, 255, 0.98);
+            --input-bg: var(--bg-cream);
+            --placeholder-border: #ccc;
+            --hero-p-bg: rgba(255, 255, 255, 0.85);
+            --btn-secondary-bg: white;
+            --transition-speed: 0.3s;
+        }
+
+        [data-theme="dark"] {
+            --primary-red: #FF4D55;
+            --primary-black: #E8E8E8;
+            --bg-cream: #1A1A1A;
+            --text-dark: #E8E8E8;
+            --text-light: #A0A0A0;
+            --focus-ring: #4DA3FF;
+            --bg-wrapper-color: #121212;
+            --sticker-bg: #2A2A2A;
+            --header-bg: rgba(26, 26, 26, 0.85);
+            --card-bg: rgba(30, 30, 30, 0.95);
+            --form-container-bg: rgba(30, 30, 30, 0.98);
+            --input-bg: #222222;
+            --placeholder-border: #444;
+            --hero-p-bg: rgba(35, 35, 35, 0.85);
+            --btn-secondary-bg: #2A2A2A;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -25,6 +53,7 @@
             line-height: 1.6;
             overflow-x: hidden;
             position: relative;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
         }
 
         /* --- STICKER COLLAGE BACKGROUND --- */
@@ -33,7 +62,8 @@
             top: 0; left: 0; width: 100vw; height: 100vh;
             z-index: -1;
             overflow: hidden;
-            background-color: #f4f0e6;
+            background-color: var(--bg-wrapper-color);
+            transition: background-color var(--transition-speed) ease;
         }
 
         .floating-sticker {
@@ -41,12 +71,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: white;
+            background: var(--sticker-bg);
             border-radius: 50%;
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            border: 8px solid white; 
+            border: 8px solid var(--sticker-bg); 
             animation: floatSticker 12s ease-in-out infinite;
             pointer-events: none;
+            transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        [data-theme="dark"] .floating-sticker {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
         }
 
         .floating-sticker span { font-size: 3rem; line-height: 1; }
@@ -67,14 +102,16 @@
         .bg-overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, transparent 30%, rgba(249, 246, 240, 0.8) 90%);
+            background: radial-gradient(circle at center, transparent 30%, var(--bg-cream) 90%);
+            opacity: 0.8;
             z-index: 1;
+            transition: background var(--transition-speed) ease;
         }
 
         /* FIXED FOCUS RING (No more ugly blue box) */
         *:focus { 
             outline: none; 
-            box-shadow: 0 0 0 4px rgba(227, 27, 35, 0.4); /* Soft red glow instead of blue box */
+            box-shadow: 0 0 0 4px rgba(227, 27, 35, 0.4);
             border-radius: 4px;
             transition: box-shadow 0.2s ease;
         }
@@ -87,12 +124,14 @@
 
         header {
             padding: 20px 5%; display: flex; justify-content: space-between;
-            align-items: center; background-color: rgba(249, 246, 240, 0.85);
+            align-items: center; background-color: var(--header-bg);
             backdrop-filter: blur(15px);
             position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--primary-black);
+            transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
         }
 
         .logo { height: 70px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
+        [data-theme="dark"] .logo { mix-blend-mode: screen; filter: brightness(1.1); }
 
         .nav-container { display: flex; align-items: center; gap: 30px; }
 
@@ -105,9 +144,43 @@
 
         nav a:hover { color: var(--primary-red); }
 
+        /* --- THEME TOGGLE BUTTON --- */
+        .theme-toggle {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 44px; height: 44px;
+            background-color: var(--btn-secondary-bg); color: var(--primary-black);
+            border: 2px solid var(--primary-black); border-radius: 50%;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 2px 2px 0 var(--primary-black);
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 var(--primary-black);
+            background-color: var(--primary-red);
+        }
+
+        .theme-toggle:hover svg { fill: white; }
+
+        .theme-toggle svg {
+            width: 22px; height: 22px;
+            fill: var(--primary-black);
+            transition: fill 0.3s ease, transform 0.4s ease;
+        }
+
+        .theme-toggle .icon-sun { display: none; }
+        .theme-toggle .icon-moon { display: block; }
+
+        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+        [data-theme="dark"] .theme-toggle:hover svg { fill: white; }
+
         .insta-btn-header {
             display: inline-flex; align-items: center; gap: 8px;
-            background-color: white; color: var(--primary-black);
+            background-color: var(--btn-secondary-bg); color: var(--primary-black);
             padding: 8px 16px; font-weight: 700; text-decoration: none; border-radius: 50px;
             border: 2px solid var(--primary-black); transition: all 0.3s ease; cursor: pointer;
             box-shadow: 2px 2px 0 var(--primary-black);
@@ -138,24 +211,26 @@
             text-transform: uppercase;
             color: var(--primary-black);
             text-shadow: 
-                -2px -2px 0 #fff,  2px -2px 0 #fff,
-                -2px  2px 0 #fff,  2px  2px 0 #fff,
+                -2px -2px 0 var(--bg-cream),  2px -2px 0 var(--bg-cream),
+                -2px  2px 0 var(--bg-cream),  2px  2px 0 var(--bg-cream),
                  0px  4px 10px rgba(0,0,0,0.15);
+            transition: color var(--transition-speed) ease;
         }
 
         .hero-text h1 span { 
             color: var(--primary-red); 
             text-shadow: 
-                -2px -2px 0 #fff,  2px -2px 0 #fff,
-                -2px  2px 0 #fff,  2px  2px 0 #fff,
+                -2px -2px 0 var(--bg-cream),  2px -2px 0 var(--bg-cream),
+                -2px  2px 0 var(--bg-cream),  2px  2px 0 var(--bg-cream),
                  0px  4px 10px rgba(0,0,0,0.15);
         }
 
         .hero-text p {
             font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-dark); margin-bottom: 40px;
-            font-weight: 600; background-color: rgba(255, 255, 255, 0.85); padding: 15px; border-radius: 10px;
+            font-weight: 600; background-color: var(--hero-p-bg); padding: 15px; border-radius: 10px;
             border-left: 5px solid var(--primary-red);
             box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
         }
 
         .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -172,9 +247,9 @@
 
         .cta-button-secondary {
             display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-            background-color: white; color: var(--primary-black); padding: 15px 30px;
+            background-color: var(--btn-secondary-bg); color: var(--primary-black); padding: 15px 30px;
             font-size: 1.1rem; font-weight: 700; text-decoration: none; border-radius: 50px;
-            transition: transform 0.3s, box-shadow 0.3s; border: 3px solid var(--primary-black);
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, color 0.3s; border: 3px solid var(--primary-black);
             box-shadow: 4px 4px 0 var(--primary-black); cursor: pointer;
         }
 
@@ -189,7 +264,6 @@
         .cta-button-secondary svg { width: 22px; height: 22px; fill: var(--primary-black); transition: fill 0.3s; }
         .cta-button-secondary:hover svg { fill: white; }
 
-        /* FIXED LOGO BLENDING */
         .hero-logo-container { 
             flex: 1; 
             display: flex; 
@@ -202,10 +276,13 @@
             max-width: 550px; 
             height: auto; 
             animation: float 6s ease-in-out infinite;
-            /* Mix-blend-mode removes the white/cream box around the image */
             mix-blend-mode: multiply;
-            /* Softer, more realistic sticker shadow */
             filter: drop-shadow(0px 15px 25px rgba(0,0,0,0.15));
+        }
+
+        [data-theme="dark"] .hero-logo-container img {
+            mix-blend-mode: screen;
+            filter: drop-shadow(0px 15px 25px rgba(0,0,0,0.5)) brightness(1.1);
         }
 
         @keyframes float {
@@ -215,22 +292,23 @@
         }
 
         .products-section {
-            padding: 80px 5%; background-color: rgba(255, 255, 255, 0.95); text-align: center;
+            padding: 80px 5%; background-color: var(--card-bg); text-align: center;
             border-top: 5px solid var(--primary-black); border-bottom: 5px solid var(--primary-black);
             position: relative; z-index: 10;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
             backdrop-filter: blur(10px);
+            transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
         }
 
-        .section-title { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 20px; }
+        .section-title { font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 800; margin-bottom: 20px; color: var(--text-dark); }
 
         .placeholder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
 
         .placeholder-card {
             background: var(--bg-cream); height: 350px; border-radius: 20px;
             display: flex; align-items: center; justify-content: center;
-            border: 3px dashed #ccc; color: var(--text-light); font-weight: 700; font-size: 1.2rem;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            border: 3px dashed var(--placeholder-border); color: var(--text-light); font-weight: 700; font-size: 1.2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease, background-color var(--transition-speed) ease;
         }
 
         .placeholder-card:hover { transform: translateY(-5px); border-color: var(--primary-red); color: var(--primary-red); }
@@ -238,26 +316,29 @@
         .contact-section { padding: 100px 5%; display: flex; justify-content: center; position: relative; z-index: 10; }
 
         .contact-form-container {
-            background: rgba(255, 255, 255, 0.98); padding: 40px; border-radius: 20px;
+            background: var(--form-container-bg); padding: 40px; border-radius: 20px;
             box-shadow: 0 20px 40px rgba(0,0,0,0.15); max-width: 600px; width: 100%;
             border: 3px solid var(--primary-black);
+            transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
         }
 
         .form-group { margin-bottom: 20px; text-align: left; }
         .form-group label { display: block; font-weight: 700; margin-bottom: 8px; color: var(--text-dark); }
         .form-group input {
-            width: 100%; padding: 15px; border: 2px solid #ccc;
-            border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s;
-            background-color: var(--bg-cream);
+            width: 100%; padding: 15px; border: 2px solid var(--placeholder-border);
+            border-radius: 10px; font-size: 1rem; font-family: inherit; transition: border-color 0.3s, background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            background-color: var(--input-bg);
+            color: var(--text-dark);
         }
-        .form-group input:focus { border-color: var(--focus-ring); outline: none; background-color: white; box-shadow: none; }
+        .form-group input:focus { border-color: var(--focus-ring); outline: none; background-color: var(--input-bg); box-shadow: none; }
+        .form-group input::placeholder { color: var(--text-light); opacity: 0.8; }
 
         .submit-btn {
-            width: 100%; background-color: var(--primary-black); color: white;
+            width: 100%; background-color: var(--primary-black); color: var(--bg-cream);
             padding: 15px; border: none; border-radius: 10px; font-size: 1.1rem;
-            font-weight: 700; cursor: pointer; transition: background-color 0.3s;
+            font-weight: 700; cursor: pointer; transition: background-color 0.3s, color 0.3s;
         }
-        .submit-btn:hover { background-color: var(--primary-red); }
+        .submit-btn:hover { background-color: var(--primary-red); color: white; }
 
         .success-message {
             display: none; background-color: #d4edda; color: #155724;
@@ -265,30 +346,44 @@
             text-align: center; font-weight: 700; margin-top: 20px;
         }
 
+        [data-theme="dark"] .success-message {
+            background-color: #1e3a2a; color: #a3e6b8; border-color: #2e5a3e;
+        }
+
         footer {
-            background-color: var(--primary-black); color: white; text-align: center;
+            background-color: var(--primary-black); color: var(--bg-cream); text-align: center;
             padding: 40px 5%; display: flex; flex-direction: column; align-items: center; gap: 15px;
             position: relative; z-index: 10;
+            transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+        }
+
+        [data-theme="dark"] footer {
+            background-color: #0a0a0a;
+            color: #E8E8E8;
         }
 
         footer p { opacity: 0.7; }
 
         .insta-btn-footer {
             display: inline-flex; align-items: center; gap: 8px;
-            color: white; text-decoration: none; font-weight: 700;
-            border-bottom: 2px solid white; padding-bottom: 5px;
+            color: var(--bg-cream); text-decoration: none; font-weight: 700;
+            border-bottom: 2px solid var(--bg-cream); padding-bottom: 5px;
             transition: color 0.3s, border-color 0.3s; cursor: pointer;
         }
+
+        [data-theme="dark"] .insta-btn-footer { color: #E8E8E8; border-color: #E8E8E8; }
         
         .insta-btn-footer:hover { color: var(--primary-red); border-color: var(--primary-red); }
-        .insta-btn-footer svg { width: 20px; height: 20px; fill: white; transition: fill 0.3s; }
+        .insta-btn-footer svg { width: 20px; height: 20px; fill: var(--bg-cream); transition: fill 0.3s; }
+        [data-theme="dark"] .insta-btn-footer svg { fill: #E8E8E8; }
         .insta-btn-footer:hover svg { fill: var(--primary-red); }
 
         @media (max-width: 900px) {
             header { flex-direction: column; gap: 15px; padding: 15px 5%; background-color: var(--bg-cream); }
-            .nav-container { flex-direction: column; gap: 15px; }
+            .nav-container { flex-direction: column; gap: 15px; width: 100%; }
             nav ul { gap: 15px; flex-wrap: wrap; justify-content: center; }
             .insta-btn-header { display: none; }
+            .theme-toggle { position: absolute; top: 20px; right: 5%; }
             .hero { flex-direction: column; text-align: center; padding-top: 40px; }
             .hero-buttons { justify-content: center; }
             .hero-logo-container { margin-top: 40px; justify-content: center; }
@@ -329,6 +424,16 @@
                     <li><a href="#contact">Join Waitlist</a></li>
                 </ul>
             </nav>
+
+            <!-- THEME TOGGLE BUTTON -->
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+                </svg>
+                <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/>
+                </svg>
+            </button>
             
             <a href="https://www.instagram.com/tunistick?gwpx=MW1oN3Z6YXMzOGxuZA==" target="_blank" rel="noopener noreferrer" class="insta-btn-header" aria-label="Follow TuniStick on Instagram">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
@@ -343,7 +448,7 @@
         <section class="hero" id="home">
             <div class="hero-text">
                 <h1>Stick It.<br><span>Show It.</span><br>Tunisia.</h1>
-                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia.</p>
+                <p>Premium, vibrant, and durable stickers celebrating the beauty, culture, and humor of Tunisia. Built by two friends with a passion for design.</p>
                 
                 <div class="hero-buttons">
                     <a href="#contact" class="cta-button">Get Notified on Launch</a>
@@ -409,6 +514,53 @@
     </footer>
 
     <script>
+        // --- THEME TOGGLE LOGIC ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Determine initial theme: saved preference > system preference > light
+        function getInitialTheme() {
+            const saved = localStorage.getItem('tunistick-theme');
+            if (saved === 'light' || saved === 'dark') return saved;
+            
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                return 'dark';
+            }
+            return 'light';
+        }
+
+        // Apply theme
+        function applyTheme(theme) {
+            htmlElement.setAttribute('data-theme', theme);
+            themeToggle.setAttribute('aria-label', 
+                theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            );
+            themeToggle.setAttribute('title',
+                theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            );
+        }
+
+        // Initialize
+        applyTheme(getInitialTheme());
+
+        // Toggle on click
+        themeToggle.addEventListener('click', () => {
+            const current = htmlElement.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+            localStorage.setItem('tunistick-theme', next);
+        });
+
+        // Listen for system theme changes (only if user hasn't manually chosen)
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem('tunistick-theme')) {
+                    applyTheme(e.matches ? 'dark' : 'light');
+                }
+            });
+        }
+
+        // --- WAITLIST FORM LOGIC (unchanged) ---
         const form = document.getElementById('waitlist-form');
         const successMessage = document.getElementById('success-message');
 
